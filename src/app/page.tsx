@@ -16,6 +16,9 @@ import {
   Trophy,
   Star,
   Check,
+  Terminal,
+  Languages,
+  Lock,
 } from "lucide-react";
 import { SkillXLogo } from "@/components/SkillXLogo";
 import { UI_COPY, type Lang } from "@/lib/i18n";
@@ -54,93 +57,126 @@ export default function LandingPage() {
   const t = UI_COPY[lang];
 
   function renderIcon(category: string) {
-    if (category.includes("Web")) return <Globe2 size={22} color="var(--blue)" />;
-    if (category.includes("AI")) return <Sparkles size={22} color="var(--green)" />;
-    return <Code2 size={22} color="var(--green-dark)" />;
+    if (category.includes("Web")) return <Globe2 size={21} color="var(--blue)" />;
+    if (category.includes("AI")) return <Sparkles size={21} color="var(--green)" />;
+    return <Code2 size={21} color="var(--green-dark)" />;
   }
 
   return (
     <div style={{ minHeight: "100vh" }}>
-      {/* Header */}
+      {/* Glassmorphic Global Header */}
       <header
         style={{
-          maxWidth: 1120,
-          margin: "0 auto",
-          padding: "18px 20px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
+          position: "sticky",
+          top: 0,
+          zIndex: 30,
+          background: "rgba(250, 248, 244, 0.82)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
+          borderBottom: "1px solid var(--border)",
         }}
       >
-        <SkillXLogo />
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => setLang(lang === "en" ? "hi" : "en")}
-          >
-            {lang === "en" ? "हिन्दी" : "English"}
-          </button>
-          {signedInRole ? (
-            <Link
-              href={signedInRole === "teacher" ? "/teacher" : "/dashboard"}
-              className="btn btn-primary btn-sm"
+        <div
+          style={{
+            maxWidth: 1140,
+            margin: "0 auto",
+            padding: "14px 20px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+          }}
+        >
+          <SkillXLogo />
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => setLang(lang === "en" ? "hi" : "en")}
             >
-              Open App <ArrowRight size={15} />
-            </Link>
-          ) : (
-            <Link href="/auth?mode=login" className="btn btn-secondary btn-sm">
-              {t.actions.signIn}
-            </Link>
-          )}
+              <Languages size={15} />
+              <span>{lang === "en" ? "हिन्दी" : "English"}</span>
+            </button>
+            {signedInRole ? (
+              <Link
+                href={signedInRole === "teacher" ? "/teacher" : "/dashboard"}
+                className="btn btn-primary btn-sm"
+              >
+                Open Workspace <ArrowRight size={15} />
+              </Link>
+            ) : (
+              <>
+                <Link href="/auth?mode=login" className="btn btn-ghost btn-sm">
+                  {t.actions.signIn}
+                </Link>
+                <Link href={`/auth?mode=signup&role=${role}`} className="btn btn-primary btn-sm">
+                  Get Started
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </header>
 
-      {/* Hero with Role Selection */}
+      {/* Executive Hero + Realistic OS Preview */}
       <section
         style={{
-          maxWidth: 1120,
+          maxWidth: 1140,
           margin: "0 auto",
-          padding: "24px 20px 56px",
+          padding: "44px 20px 56px",
           display: "grid",
-          gap: 32,
-          gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
+          gap: 44,
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
           alignItems: "center",
         }}
       >
         <div className="animate-in">
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-            <span className="badge badge-green">
-              <Flame size={13} fill="#e3911e" color="#b66d09" /> Gamified Learning OS
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "5px 12px 5px 6px", borderRadius: 999, background: "var(--surface)", border: "1px solid var(--border)", boxShadow: "var(--shadow-xs)", marginBottom: 20 }}>
+            <span className="badge badge-green">v1.0 Global</span>
+            <span style={{ fontSize: "0.79rem", fontWeight: 600, color: "var(--ink-secondary)" }}>
+              {lang === "hi" ? "छात्रों और शिक्षकों के लिए फ्री" : "Free for learners & classrooms"}
             </span>
-            <span className="badge badge-blue">Free · English &amp; हिन्दी</span>
           </div>
 
           <h1
             style={{
-              fontSize: "clamp(2.15rem, 4.7vw, 3.45rem)",
+              fontSize: "clamp(2.25rem, 4.8vw, 3.6rem)",
               fontWeight: 800,
-              lineHeight: 1.07,
-              letterSpacing: "-0.03em",
-              marginBottom: 16,
+              lineHeight: 1.06,
+              letterSpacing: "-0.035em",
+              marginBottom: 18,
+              color: "var(--ink)",
             }}
           >
-            {lang === "hi"
-              ? "खेलते-सीखते असली स्किल बनाएं — भ्रम से क्षमता तक।"
-              : "Master real skills like a game. Go from confusion to capability."}
+            {lang === "hi" ? (
+              "भ्रम से असली क्षमता तक — हर दिन सीखें और साबित करें।"
+            ) : (
+              <>
+                From confusion to{" "}
+                <span
+                  style={{
+                    background: "linear-gradient(120deg, var(--green) 0%, var(--blue) 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  real capability
+                </span>
+                .
+              </>
+            )}
           </h1>
 
-          <p className="secondary" style={{ fontSize: "1.04rem", lineHeight: 1.6, marginBottom: 24, maxWidth: 540 }}>
+          <p className="secondary" style={{ fontSize: "1.06rem", lineHeight: 1.65, marginBottom: 28, maxWidth: 530 }}>
             {lang === "hi"
-              ? "स्ट्रीक, XP, डेली क्वेस्ट, इंटरएक्टिव स्किल पाथ और AI मेंटर — छात्रों और शिक्षकों दोनों के लिए।"
-              : "Streaks, XP, hearts, daily quests, a visual skill path, and a hints-first AI Mentor — built for both learners and teachers."}
+              ? "संरचित स्किल पाथ, स्ट्रीक, XP, क्वेस्ट, ब्राउज़र में चलने वाला Python एडिटर और सुरक्षित AI मेंटर — दुनिया भर के छात्रों और शिक्षकों के लिए।"
+              : "Structured skill paths, Duolingo-style streaks & XP, an in-browser Python lab, and a hints-first AI Mentor — built for independent learners and modern classrooms."}
           </p>
 
-          {/* Learner vs Teacher Selector AT STARTING */}
-          <div style={{ marginBottom: 18 }}>
-            <div style={{ fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink-muted)", marginBottom: 10 }}>
-              {lang === "hi" ? "पहले चुनें — आप कौन हैं?" : "First, choose how you will use SkillX"}
+          {/* Role Picker */}
+          <div style={{ marginBottom: 22 }}>
+            <div style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--ink-muted)", marginBottom: 10 }}>
+              {lang === "hi" ? "अपनी भूमिका चुनें" : "Select your workspace"}
             </div>
             <div style={{ display: "grid", gap: 12, gridTemplateColumns: "1fr 1fr" }}>
               <button
@@ -149,40 +185,29 @@ export default function LandingPage() {
                 style={{
                   textAlign: "left",
                   padding: 16,
-                  borderRadius: 18,
+                  borderRadius: 16,
                   cursor: "pointer",
-                  border: `2.5px solid ${role === "learner" ? "var(--green)" : "var(--border)"}`,
+                  border: `1.5px solid ${role === "learner" ? "var(--green)" : "var(--border-strong)"}`,
                   background: role === "learner" ? "var(--green-soft)" : "var(--surface)",
-                  boxShadow: role === "learner" ? "0 4px 0 var(--green)" : "0 4px 0 var(--border)",
-                  transition: "transform 0.12s ease",
+                  boxShadow: role === "learner" ? "0 0 0 3px rgba(30,107,76,0.1)" : "var(--shadow-xs)",
+                  transition: "all 0.16s ease",
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                  <span
-                    style={{
-                      width: 38,
-                      height: 38,
-                      borderRadius: 12,
-                      background: role === "learner" ? "var(--green)" : "var(--beige)",
-                      color: role === "learner" ? "#fff" : "var(--green-dark)",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <BookOpen size={19} />
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                  <span style={{ width: 36, height: 36, borderRadius: 10, background: role === "learner" ? "var(--green)" : "var(--beige)", color: role === "learner" ? "#fff" : "var(--green-dark)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                    <BookOpen size={18} />
                   </span>
                   {role === "learner" && (
-                    <span style={{ width: 22, height: 22, borderRadius: 999, background: "var(--green)", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                      <Check size={13} strokeWidth={3} />
+                    <span style={{ width: 20, height: 20, borderRadius: 999, background: "var(--green)", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                      <Check size={12} strokeWidth={3} />
                     </span>
                   )}
                 </div>
-                <div style={{ fontWeight: 800, fontSize: "1rem" }}>
-                  {lang === "hi" ? "मैं छात्र हूँ" : "I am a Learner"}
+                <div style={{ fontWeight: 800, fontSize: "0.97rem" }}>
+                  {lang === "hi" ? "छात्र (Learner)" : "I am a Learner"}
                 </div>
                 <div className="muted" style={{ fontSize: "0.78rem", marginTop: 2 }}>
-                  {lang === "hi" ? "XP, स्ट्रीक और प्रोजेक्ट्स" : "Paths, XP, streaks & projects"}
+                  {lang === "hi" ? "पाथ, XP और प्रोजेक्ट्स" : "Roadmaps, XP & projects"}
                 </div>
               </button>
 
@@ -192,40 +217,29 @@ export default function LandingPage() {
                 style={{
                   textAlign: "left",
                   padding: 16,
-                  borderRadius: 18,
+                  borderRadius: 16,
                   cursor: "pointer",
-                  border: `2.5px solid ${role === "teacher" ? "var(--blue)" : "var(--border)"}`,
+                  border: `1.5px solid ${role === "teacher" ? "var(--blue)" : "var(--border-strong)"}`,
                   background: role === "teacher" ? "var(--blue-soft)" : "var(--surface)",
-                  boxShadow: role === "teacher" ? "0 4px 0 var(--blue)" : "0 4px 0 var(--border)",
-                  transition: "transform 0.12s ease",
+                  boxShadow: role === "teacher" ? "0 0 0 3px rgba(53,108,150,0.1)" : "var(--shadow-xs)",
+                  transition: "all 0.16s ease",
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                  <span
-                    style={{
-                      width: 38,
-                      height: 38,
-                      borderRadius: 12,
-                      background: role === "teacher" ? "var(--blue)" : "var(--beige)",
-                      color: role === "teacher" ? "#fff" : "var(--blue-dark)",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <GraduationCap size={20} />
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                  <span style={{ width: 36, height: 36, borderRadius: 10, background: role === "teacher" ? "var(--blue)" : "var(--beige)", color: role === "teacher" ? "#fff" : "var(--blue-dark)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                    <GraduationCap size={19} />
                   </span>
                   {role === "teacher" && (
-                    <span style={{ width: 22, height: 22, borderRadius: 999, background: "var(--blue)", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                      <Check size={13} strokeWidth={3} />
+                    <span style={{ width: 20, height: 20, borderRadius: 999, background: "var(--blue)", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                      <Check size={12} strokeWidth={3} />
                     </span>
                   )}
                 </div>
-                <div style={{ fontWeight: 800, fontSize: "1rem" }}>
-                  {lang === "hi" ? "मैं शिक्षक हूँ" : "I am a Teacher"}
+                <div style={{ fontWeight: 800, fontSize: "0.97rem" }}>
+                  {lang === "hi" ? "शिक्षक (Teacher)" : "I am a Teacher"}
                 </div>
                 <div className="muted" style={{ fontSize: "0.78rem", marginTop: 2 }}>
-                  {lang === "hi" ? "क्लास कोड व असाइनमेंट" : "Classes, quests & progress"}
+                  {lang === "hi" ? "क्लास कोड व असाइनमेंट" : "Class codes & quests"}
                 </div>
               </button>
             </div>
@@ -235,15 +249,11 @@ export default function LandingPage() {
             <Link
               href={`/auth?mode=signup&role=${role}`}
               className={`btn ${role === "teacher" ? "btn-blue" : "btn-primary"}`}
-              style={{ padding: "13px 26px", fontSize: "0.98rem" }}
+              style={{ padding: "13px 26px", fontSize: "0.96rem" }}
             >
               {role === "teacher"
-                ? lang === "hi"
-                  ? "शिक्षक स्टूडियो शुरू करें"
-                  : "Start as Teacher"
-                : lang === "hi"
-                  ? "सीखना शुरू करें"
-                  : "Start as Learner"}
+                ? lang === "hi" ? "शिक्षक स्टूडियो शुरू करें" : "Launch Teacher Studio"
+                : lang === "hi" ? "सीखना शुरू करें" : "Start as Learner"}
               <ArrowRight size={17} />
             </Link>
             <Link href="/auth?mode=login" className="btn btn-secondary">
@@ -252,129 +262,183 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* Gamified Skill Path Live Preview Card */}
-        <div className="card-elevated animate-in" style={{ padding: 24, overflow: "hidden" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18, flexWrap: "wrap", gap: 8 }}>
-            <span className="hud-pill" style={{ color: "var(--amber-dark)" }}>
-              <Flame size={15} fill="#e3911e" color="#b66d09" /> 7-Day Streak
+        {/* Realistic Product Frame Preview */}
+        <div
+          className="animate-in"
+          style={{
+            background: "linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(250,248,244,0.95) 100%)",
+            border: "1px solid var(--border-strong)",
+            borderRadius: 26,
+            boxShadow: "var(--shadow-lg)",
+            overflow: "hidden",
+          }}
+        >
+          {/* Window chrome */}
+          <div style={{ padding: "11px 16px", background: "var(--beige)", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", gap: 6 }}>
+              <span style={{ width: 10, height: 10, borderRadius: 99, background: "#df6b62" }} />
+              <span style={{ width: 10, height: 10, borderRadius: 99, background: "#eab84c" }} />
+              <span style={{ width: 10, height: 10, borderRadius: 99, background: "#53b874" }} />
+            </div>
+            <span style={{ fontSize: "0.73rem", fontWeight: 600, color: "var(--ink-muted)" }}>
+              skillx.app/roadmaps/python-programming
             </span>
-            <span className="hud-pill" style={{ color: "var(--blue-dark)" }}>
-              <Zap size={15} fill="#4682ad" color="#2f6083" /> 240 XP
-            </span>
-            <span className="hud-pill" style={{ color: "var(--coral-dark)" }}>
-              <Heart size={15} fill="#dc4c4c" color="#ad2f2f" /> 5/5
-            </span>
+            <span style={{ width: 32 }} />
           </div>
 
-          <div className="card-hero" style={{ padding: 18, marginBottom: 20 }}>
-            <div style={{ fontSize: "0.72rem", fontWeight: 800, opacity: 0.85, textTransform: "uppercase", letterSpacing: "0.06em" }}>
-              Stage 1 · Python Programming
+          <div style={{ padding: 22 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 18, flexWrap: "wrap" }}>
+              <span className="hud-pill" style={{ color: "var(--amber-dark)" }}>
+                <Flame size={14} fill="#d98816" color="#a66207" /> 7-day streak
+              </span>
+              <span className="hud-pill" style={{ color: "var(--blue-dark)" }}>
+                <Zap size={14} fill="#356c96" color="#254f70" /> 340 XP
+              </span>
+              <span className="hud-pill" style={{ color: "var(--coral-dark)" }}>
+                <Heart size={14} fill="#cf4545" color="#9e2929" /> 5/5
+              </span>
             </div>
-            <div style={{ fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
-              Foundations Quest Path
-            </div>
-            <div style={{ marginTop: 12, height: 10, borderRadius: 999, background: "rgba(255,255,255,0.22)", overflow: "hidden" }}>
-              <div style={{ width: "62%", height: "100%", borderRadius: 999, background: "#f2a93b" }} />
-            </div>
-          </div>
 
-          {/* Mini Winding Nodes */}
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, padding: "6px 0" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, transform: "translateX(-28px)" }}>
-              <div
-                style={{
-                  width: 56,
-                  height: 56,
-                  borderRadius: 999,
-                  background: "var(--amber)",
-                  border: "3px solid var(--amber-dark)",
-                  boxShadow: "0 5px 0 var(--amber-dark)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#fff",
-                }}
-              >
-                <Star size={24} fill="#fff" />
+            <div className="card-hero" style={{ padding: 18, marginBottom: 20 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div>
+                  <div style={{ fontSize: "0.72rem", fontWeight: 700, opacity: 0.8, textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                    Level 3 · Maker
+                  </div>
+                  <div style={{ fontSize: "1.18rem", fontWeight: 800, marginTop: 2 }}>
+                    Python Foundations
+                  </div>
+                </div>
+                <span style={{ fontSize: "1.35rem", fontWeight: 800, color: "#ffd27a" }}>68%</span>
               </div>
-              <span style={{ fontWeight: 800, fontSize: "0.88rem" }}>Variables (+50 XP)</span>
-            </div>
-
-            <div style={{ display: "flex", alignItems: "center", gap: 12, transform: "translateX(26px)" }}>
-              <span style={{ fontWeight: 800, fontSize: "0.88rem", color: "var(--green-dark)" }}>if / else Logic</span>
-              <div
-                className="animate-bob"
-                style={{
-                  width: 62,
-                  height: 62,
-                  borderRadius: 999,
-                  background: "var(--green)",
-                  border: "3px solid var(--green-dark)",
-                  boxShadow: "0 6px 0 var(--green-dark), 0 0 0 8px rgba(46,125,87,0.16)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#fff",
-                }}
-              >
-                <Zap size={26} fill="#fff" />
+              <div style={{ marginTop: 12, height: 8, borderRadius: 999, background: "rgba(255,255,255,0.22)", overflow: "hidden" }}>
+                <div style={{ width: "68%", height: "100%", borderRadius: 999, background: "linear-gradient(90deg, #f3ab3b, #ffe08a)" }} />
               </div>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 12, transform: "translateX(-20px)" }}>
-              <div
-                style={{
-                  width: 54,
-                  height: 54,
-                  borderRadius: 999,
-                  background: "var(--beige-deep)",
-                  border: "3px solid var(--border-strong)",
-                  boxShadow: "0 4px 0 var(--border-strong)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--ink-muted)",
-                }}
+            {/* Connected Winding Path Preview */}
+            <div style={{ position: "relative", padding: "6px 0" }}>
+              <svg
+                viewBox="0 0 320 220"
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+                fill="none"
               >
-                <Trophy size={22} />
+                <path
+                  d="M115 36 C 210 56, 210 92, 195 112 C 178 134, 105 148, 128 186"
+                  stroke="#d3c9b7"
+                  strokeWidth="4"
+                  strokeDasharray="6 7"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 18 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 14, paddingLeft: 44 }}>
+                  <div style={{ width: 52, height: 52, borderRadius: 999, background: "linear-gradient(180deg,#f3ab3b,#d98816)", border: "3px solid var(--amber-dark)", boxShadow: "0 4px 0 var(--amber-dark)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff" }}>
+                    <Star size={22} fill="#fff" />
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>Variables &amp; Types</div>
+                    <div className="muted" style={{ fontSize: "0.75rem" }}>Mastered · +50 XP</div>
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 14, justifyContent: "flex-end", paddingRight: 36 }}>
+                  <div style={{ textAlign: "right" }}>
+                    <div style={{ fontWeight: 800, fontSize: "0.9rem", color: "var(--green-dark)" }}>if / else Decisions</div>
+                    <div className="muted" style={{ fontSize: "0.75rem" }}>Up next · 12 min</div>
+                  </div>
+                  <div className="animate-bob" style={{ width: 58, height: 58, borderRadius: 999, background: "linear-gradient(180deg,#2a8560,#1e6b4c)", border: "3px solid var(--green-dark)", boxShadow: "0 5px 0 var(--green-dark), 0 0 0 8px rgba(30,107,76,0.13)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff" }}>
+                    <Zap size={24} fill="#fff" />
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 14, paddingLeft: 56 }}>
+                  <div style={{ width: 50, height: 50, borderRadius: 15, background: "var(--beige-deep)", border: "2px solid var(--border-strong)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink-muted)" }}>
+                    <Trophy size={22} />
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>Mini Quiz App Project</div>
+                    <div className="muted" style={{ fontSize: "0.75rem" }}>Capstone · +100 XP</div>
+                  </div>
+                </div>
               </div>
-              <span className="muted" style={{ fontWeight: 700, fontSize: "0.86rem" }}>Capstone Project</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Starter Paths */}
-      <section style={{ maxWidth: 1120, margin: "0 auto", padding: "18px 20px 52px" }}>
-        <h2 style={{ fontSize: "1.55rem", fontWeight: 800, marginBottom: 18 }}>
-          {t.landing.starterPaths}
-        </h2>
-        <div style={{ display: "grid", gap: 18, gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))" }}>
-          {roadmaps.map((rm) => (
-            <div key={rm.id} className="card" style={{ padding: 22, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}>
+      {/* Global Trust & Pillars Strip */}
+      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "0 20px 56px" }}>
+        <div
+          className="card"
+          style={{
+            padding: "20px 24px",
+            display: "grid",
+            gap: 18,
+            gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+          }}
+        >
+          {[
+            { Icon: Terminal, title: "Browser Python Lab", desc: "Real Pyodide execution · ₹0 server cost" },
+            { Icon: Languages, title: "Bilingual Foundation", desc: "English & हिन्दी ready for global scale" },
+            { Icon: ShieldCheck, title: "Student Privacy First", desc: "Zero ads, hashed auth, anonymized classes" },
+            { Icon: Lock, title: "Honest AI & Grading", desc: "Hints-first mentor & transparent checklists" },
+          ].map(({ Icon, title, desc }) => (
+            <div key={title} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+              <span style={{ width: 38, height: 38, borderRadius: 11, background: "var(--beige)", border: "1px solid var(--border)", display: "inline-flex", alignItems: "center", justifyContent: "center", color: "var(--green-dark)", flexShrink: 0 }}>
+                <Icon size={18} />
+              </span>
               <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                  <div style={{ width: 44, height: 44, borderRadius: 14, background: "var(--beige)", border: "2px solid var(--border)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>{title}</div>
+                <div className="muted" style={{ fontSize: "0.78rem" }}>{desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Starter Paths */}
+      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "0 20px 64px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 22, flexWrap: "wrap", gap: 10 }}>
+          <div>
+            <span className="badge badge-blue" style={{ marginBottom: 8 }}>Curated Curriculum</span>
+            <h2 style={{ fontSize: "1.65rem", fontWeight: 800, letterSpacing: "-0.02em" }}>
+              {t.landing.starterPaths}
+            </h2>
+          </div>
+          <Link href={`/auth?mode=signup&role=${role}`} className="btn btn-secondary btn-sm">
+            Explore All Tracks <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div style={{ display: "grid", gap: 18, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
+          {roadmaps.map((rm) => (
+            <div key={rm.id} className="card-elevated" style={{ padding: 24, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 18 }}>
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                  <div style={{ width: 44, height: 44, borderRadius: 13, background: "var(--beige)", border: "1px solid var(--border)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                     {renderIcon(rm.category)}
                   </div>
                   <span className="badge badge-amber">
                     <Zap size={11} /> +{rm.totalLessons * 50 + 100} XP
                   </span>
                 </div>
-                <h3 style={{ fontSize: "1.14rem", fontWeight: 800, marginBottom: 6 }}>
+                <h3 style={{ fontSize: "1.16rem", fontWeight: 800, marginBottom: 8 }}>
                   {lang === "hi" ? rm.titleHi : rm.titleEn}
                 </h3>
-                <p className="secondary" style={{ fontSize: "0.89rem" }}>
+                <p className="secondary" style={{ fontSize: "0.9rem", lineHeight: 1.58 }}>
                   {lang === "hi" ? rm.summaryHi : rm.summaryEn}
                 </p>
               </div>
-              <Link
-                href={`/auth?mode=signup&role=${role}`}
-                className="btn btn-secondary btn-sm"
-                style={{ alignSelf: "flex-start" }}
-              >
-                {t.actions.startLearning} <ArrowRight size={14} />
-              </Link>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 12, borderTop: "1px solid var(--border)" }}>
+                <span className="muted" style={{ fontSize: "0.8rem", fontWeight: 600 }}>
+                  {rm.totalLessons} lessons · ~{rm.estimatedHours}h
+                </span>
+                <Link href={`/auth?mode=signup&role=${role}`} className="btn btn-primary btn-sm">
+                  Start <ArrowRight size={14} />
+                </Link>
+              </div>
             </div>
           ))}
         </div>
@@ -382,10 +446,10 @@ export default function LandingPage() {
 
       <footer
         style={{
-          maxWidth: 1120,
+          maxWidth: 1140,
           margin: "0 auto",
-          padding: "22px 20px 44px",
-          borderTop: "2px solid var(--border)",
+          padding: "24px 20px 48px",
+          borderTop: "1px solid var(--border)",
           display: "flex",
           flexWrap: "wrap",
           gap: 12,
@@ -395,7 +459,7 @@ export default function LandingPage() {
           color: "var(--ink-muted)",
         }}
       >
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 700 }}>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 700, color: "var(--ink-secondary)" }}>
           <ShieldCheck size={15} color="var(--green)" /> SkillX — {t.tagline}
         </span>
         <span>{t.landing.privacyNote}</span>
