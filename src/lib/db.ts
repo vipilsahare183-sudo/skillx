@@ -13,9 +13,12 @@ function resolveDbPath(): string {
   if (configured) {
     return path.isAbsolute(configured)
       ? configured
-      : path.join(process.cwd(), configured);
+      : path.join(/*turbopackIgnore: true*/ process.cwd(), configured);
   }
-  return path.join(process.cwd(), "data", "skillx.db");
+  if (process.env.VERCEL) {
+    return "/tmp/skillx.db";
+  }
+  return path.join(/*turbopackIgnore: true*/ process.cwd(), "data", "skillx.db");
 }
 
 function safeAddColumn(db: DatabaseSync, table: string, columnDef: string): void {
