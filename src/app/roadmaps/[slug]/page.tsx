@@ -3,16 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Star,
-  Zap,
-  Trophy,
-  Clock,
-  Check,
-  AlertCircle,
-  Play,
-} from "lucide-react";
+import { ArrowLeft, Star, Zap, Trophy, Clock, Check, AlertCircle, Play } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { pickText, type Lang } from "@/lib/i18n";
 
@@ -114,21 +105,21 @@ export default function RoadmapDetailPage() {
         </Link>
 
         {!roadmap ? (
-          <div className="card" style={{ padding: 36, textAlign: "center" }}>
+          <div className="card" style={{ padding: 48, textAlign: "center" }}>
             <p className="muted">Loading skill path…</p>
           </div>
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-            <header className="card-hero" style={{ padding: 26 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+            <header className="card-hero" style={{ padding: 28 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 14 }}>
                 <div style={{ maxWidth: 520 }}>
-                  <span className="badge" style={{ background: "rgba(255,255,255,0.2)", color: "#fff", marginBottom: 8 }}>
-                    {isActive ? "Active Quest Path" : "Preview Path"} · {roadmap.completedLessons}/{roadmap.totalLessons} done
+                  <span className="badge" style={{ background: "rgba(255,255,255,0.18)", color: "#fff", marginBottom: 10 }}>
+                    {isActive ? "Active Path" : "Preview Path"} · {roadmap.completedLessons}/{roadmap.totalLessons} lessons
                   </span>
-                  <h1 style={{ fontSize: "1.9rem", fontWeight: 800 }}>
+                  <h1 style={{ fontSize: "1.95rem", fontWeight: 800, letterSpacing: "-0.025em" }}>
                     {pickText(lang, roadmap.titleEn, roadmap.titleHi)}
                   </h1>
-                  <p style={{ opacity: 0.9, fontSize: "0.94rem", marginTop: 6 }}>
+                  <p style={{ opacity: 0.88, fontSize: "0.94rem", marginTop: 6 }}>
                     {pickText(lang, roadmap.summaryEn, roadmap.summaryHi)}
                   </p>
                 </div>
@@ -138,179 +129,194 @@ export default function RoadmapDetailPage() {
                   </button>
                 )}
               </div>
-              <div style={{ marginTop: 18, height: 12, borderRadius: 999, background: "rgba(255,255,255,0.22)", overflow: "hidden", padding: 2 }}>
-                <div style={{ width: `${roadmap.progressPercent}%`, height: "100%", borderRadius: 999, background: "#f2a93b", transition: "width 0.5s ease" }} />
+              <div style={{ marginTop: 18, height: 10, borderRadius: 999, background: "rgba(255,255,255,0.22)", overflow: "hidden" }}>
+                <div style={{ width: `${roadmap.progressPercent}%`, height: "100%", borderRadius: 999, background: "linear-gradient(90deg,#f3ab3b,#ffe08a)", transition: "width 0.55s ease" }} />
               </div>
             </header>
 
-            {/* Duolingo-style Winding Skill Path */}
-            {roadmap.stages.map((stage, stageIdx) => (
-              <section key={stage.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
-                {/* Stage Banner */}
-                <div
-                  className="card"
-                  style={{
-                    width: "100%",
-                    padding: "16px 20px",
-                    background: stageIdx % 2 === 0 ? "var(--green)" : "var(--blue)",
-                    borderColor: stageIdx % 2 === 0 ? "var(--green-dark)" : "var(--blue-dark)",
-                    boxShadow: `0 5px 0 ${stageIdx % 2 === 0 ? "var(--green-dark)" : "var(--blue-dark)"}`,
-                    color: "#fdfbf6",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    flexWrap: "wrap",
-                    gap: 10,
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: "1.15rem", fontWeight: 800 }}>
-                      {pickText(lang, stage.titleEn, stage.titleHi)}
+            {roadmap.stages.map((stage, stageIdx) => {
+              const stageLessons = stage.modules.flatMap((m) => m.lessons);
+              const offsets = stageLessons.map(() => {
+                const pattern = [0, -64, 0, 64];
+                const v = pattern[globalNodeIdx % pattern.length];
+                globalNodeIdx += 1;
+                return v;
+              });
+
+              return (
+                <section key={stage.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+                  <div
+                    className="card-elevated"
+                    style={{
+                      width: "100%",
+                      padding: "18px 22px",
+                      background:
+                        stageIdx % 2 === 0
+                          ? "linear-gradient(135deg, #1e6b4c, #2a8560)"
+                          : "linear-gradient(135deg, #254f70, #356c96)",
+                      border: "none",
+                      color: "#fdfcf9",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      flexWrap: "wrap",
+                      gap: 10,
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: "1.14rem", fontWeight: 800 }}>
+                        {pickText(lang, stage.titleEn, stage.titleHi)}
+                      </div>
+                      <div style={{ fontSize: "0.86rem", opacity: 0.88 }}>
+                        {pickText(lang, stage.descriptionEn, stage.descriptionHi)}
+                      </div>
                     </div>
-                    <div style={{ fontSize: "0.86rem", opacity: 0.9 }}>
-                      {pickText(lang, stage.descriptionEn, stage.descriptionHi)}
-                    </div>
-                  </div>
-                  <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                    {stage.readiness === "revise" && (
-                      <span className="badge badge-amber">
-                        <AlertCircle size={12} /> Revise
+                    <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                      {stage.readiness === "revise" && (
+                        <span className="badge badge-amber"><AlertCircle size={12} /> Revise</span>
+                      )}
+                      <span className="badge" style={{ background: "rgba(255,255,255,0.22)", color: "#fff" }}>
+                        {stage.completedLessons}/{stage.totalLessons}
                       </span>
-                    )}
-                    <span className="badge" style={{ background: "rgba(255,255,255,0.22)", color: "#fff" }}>
-                      {stage.completedLessons}/{stage.totalLessons}
-                    </span>
+                    </div>
                   </div>
-                </div>
 
-                {/* Winding Lesson Nodes */}
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22, width: "100%", padding: "8px 0" }}>
-                  {stage.modules.flatMap((mod) => mod.lessons).map((les) => {
-                    const offsetPattern = [0, -56, 0, 56];
-                    const shift = offsetPattern[globalNodeIdx % offsetPattern.length];
-                    globalNodeIdx += 1;
-                    const isCurrent = roadmap.nextLessonId === les.id;
-                    const isDone = les.lessonCompleted;
-
-                    const bg = isDone
-                      ? "var(--amber)"
-                      : isCurrent
-                        ? "var(--green)"
-                        : "var(--surface)";
-                    const border = isDone
-                      ? "var(--amber-dark)"
-                      : isCurrent
-                        ? "var(--green-dark)"
-                        : "var(--border-strong)";
-                    const fg = isDone || isCurrent ? "#fff" : "var(--ink-secondary)";
-
-                    return (
-                      <div
-                        key={les.id}
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          alignItems: "center",
-                          gap: 8,
-                          transform: `translateX(${shift}px)`,
-                          transition: "transform 0.2s ease",
-                        }}
+                  {/* Winding Nodes Connected by Vertical Curve */}
+                  <div style={{ position: "relative", width: "100%", maxWidth: 420, display: "flex", flexDirection: "column", alignItems: "center", gap: 30, padding: "12px 0" }}>
+                    {stageLessons.length > 1 && (
+                      <svg
+                        viewBox={`0 0 320 ${stageLessons.length * 145}`}
+                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+                        preserveAspectRatio="none"
+                        fill="none"
                       >
-                        {isCurrent && (
-                          <span className="badge badge-green" style={{ fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                            Start Next (+50 XP)
-                          </span>
-                        )}
-                        <Link
-                          href={`/lessons/${les.id}`}
-                          className={isCurrent ? "animate-bob" : ""}
+                        {stageLessons.slice(0, -1).map((_, idx) => {
+                          const x1 = 160 + offsets[idx];
+                          const y1 = idx * 145 + 60;
+                          const x2 = 160 + offsets[idx + 1];
+                          const y2 = (idx + 1) * 145 + 60;
+                          return (
+                            <path
+                              key={idx}
+                              d={`M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`}
+                              stroke="#cfc6b5"
+                              strokeWidth="5"
+                              strokeDasharray="8 8"
+                              strokeLinecap="round"
+                            />
+                          );
+                        })}
+                      </svg>
+                    )}
+
+                    {stageLessons.map((les, idx) => {
+                      const shift = offsets[idx];
+                      const isCurrent = roadmap.nextLessonId === les.id;
+                      const isDone = les.lessonCompleted;
+
+                      const bg = isDone
+                        ? "linear-gradient(180deg, #f3ab3b, #d98816)"
+                        : isCurrent
+                          ? "linear-gradient(180deg, #2a8560, #1e6b4c)"
+                          : "var(--surface)";
+                      const border = isDone
+                        ? "var(--amber-dark)"
+                        : isCurrent
+                          ? "var(--green-dark)"
+                          : "var(--border-strong)";
+                      const fg = isDone || isCurrent ? "#fff" : "var(--ink-secondary)";
+
+                      return (
+                        <div
+                          key={les.id}
                           style={{
-                            width: isCurrent ? 84 : 74,
-                            height: isCurrent ? 84 : 74,
-                            borderRadius: 999,
-                            background: bg,
-                            border: `4px solid ${border}`,
-                            boxShadow: isCurrent
-                              ? `0 7px 0 ${border}, 0 0 0 10px rgba(46,125,87,0.18)`
-                              : `0 6px 0 ${border}`,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            color: fg,
                             position: "relative",
+                            zIndex: 2,
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            gap: 8,
+                            transform: `translateX(${shift}px)`,
                           }}
-                          aria-label={pickText(lang, les.titleEn, les.titleHi)}
                         >
-                          {isDone ? (
-                            <Star size={32} fill="#fff" />
-                          ) : isCurrent ? (
-                            <Play size={30} fill="#fff" style={{ marginLeft: 4 }} />
-                          ) : (
-                            <Zap size={28} />
-                          )}
-                          {isDone && (
-                            <span
-                              style={{
-                                position: "absolute",
-                                right: -4,
-                                bottom: -4,
-                                width: 24,
-                                height: 24,
-                                borderRadius: 999,
-                                background: "var(--green)",
-                                border: "2px solid #fff",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                              }}
-                            >
-                              <Check size={13} color="#fff" strokeWidth={3} />
+                          {isCurrent && (
+                            <span className="badge badge-green" style={{ fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                              Next · +50 XP
                             </span>
                           )}
-                        </Link>
-                        <div style={{ textAlign: "center", maxWidth: 200 }}>
-                          <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>
-                            {pickText(lang, les.titleEn, les.titleHi)}
-                          </div>
-                          <div className="muted" style={{ fontSize: "0.75rem", display: "inline-flex", alignItems: "center", gap: 4 }}>
-                            <Clock size={11} /> {les.estimatedMinutes} min
-                            {les.quizLatestAnswered > 0 ? ` · Quiz ${les.quizLatestCorrect}/${les.quizLatestAnswered}` : ""}
+                          <Link
+                            href={`/lessons/${les.id}`}
+                            className={isCurrent ? "animate-bob" : ""}
+                            style={{
+                              width: isCurrent ? 82 : 72,
+                              height: isCurrent ? 82 : 72,
+                              borderRadius: 999,
+                              background: bg,
+                              border: `3.5px solid ${border}`,
+                              boxShadow: isCurrent
+                                ? `0 6px 0 ${border}, 0 0 0 10px rgba(30,107,76,0.14)`
+                                : `0 5px 0 ${border}, 0 10px 20px rgba(20,32,27,0.08)`,
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              color: fg,
+                              position: "relative",
+                            }}
+                          >
+                            {isDone ? (
+                              <Star size={30} fill="#fff" />
+                            ) : isCurrent ? (
+                              <Play size={28} fill="#fff" style={{ marginLeft: 3 }} />
+                            ) : (
+                              <Zap size={25} />
+                            )}
+                            {isDone && (
+                              <span style={{ position: "absolute", right: -3, bottom: -3, width: 22, height: 22, borderRadius: 999, background: "var(--green)", border: "2px solid #fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                <Check size={12} color="#fff" strokeWidth={3} />
+                              </span>
+                            )}
+                          </Link>
+                          <div style={{ textAlign: "center", maxWidth: 200 }}>
+                            <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>
+                              {pickText(lang, les.titleEn, les.titleHi)}
+                            </div>
+                            <div className="muted" style={{ fontSize: "0.75rem", display: "inline-flex", alignItems: "center", gap: 4 }}>
+                              <Clock size={11} /> {les.estimatedMinutes} min
+                              {les.quizLatestAnswered > 0 ? ` · Quiz ${les.quizLatestCorrect}/${les.quizLatestAnswered}` : ""}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            ))}
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
 
-            {/* Capstone Trophy Node */}
             {roadmap.project && (
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, paddingTop: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, paddingTop: 6 }}>
                 <Link
                   href="/projects"
                   style={{
-                    width: 94,
-                    height: 94,
-                    borderRadius: 28,
+                    width: 88,
+                    height: 88,
+                    borderRadius: 24,
                     background:
                       roadmap.project.status === "completed"
-                        ? "linear-gradient(135deg, #f2a93b, #e3911e)"
-                        : "linear-gradient(135deg, #4682ad, #2e7d57)",
-                    border: "4px solid #1f5c3f",
-                    boxShadow: "0 8px 0 #1f5c3f, 0 18px 34px rgba(31,92,63,0.25)",
+                        ? "linear-gradient(135deg, #f3ab3b, #d98816)"
+                        : "linear-gradient(135deg, #356c96, #1e6b4c)",
+                    border: "3.5px solid #154f38",
+                    boxShadow: "0 7px 0 #154f38, 0 18px 34px rgba(21,79,56,0.22)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     color: "#fff",
                   }}
                 >
-                  <Trophy size={42} />
+                  <Trophy size={38} />
                 </Link>
-                <div style={{ textAlign: "center", maxWidth: 380 }}>
-                  <span className="badge badge-amber" style={{ marginBottom: 6 }}>
-                    Capstone Project · +100 XP
-                  </span>
+                <div style={{ textAlign: "center", maxWidth: 390 }}>
+                  <span className="badge badge-amber" style={{ marginBottom: 6 }}>Capstone · +100 XP</span>
                   <h2 style={{ fontSize: "1.2rem", fontWeight: 800 }}>
                     {pickText(lang, roadmap.project.titleEn, roadmap.project.titleHi)}
                   </h2>
